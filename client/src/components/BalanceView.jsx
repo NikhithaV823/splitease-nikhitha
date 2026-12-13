@@ -25,7 +25,7 @@ function BalanceView({ members, expenses }) {
                 const balance = totalPaid - equalShare;
 
                 return (
-                    <div key={member._id}>
+                    <div key={member._id} className="balance-member">
                         <h3>{member.name}</h3>
 
                         <p>Amount Paid: ₹{totalPaid.toFixed(2)}</p>

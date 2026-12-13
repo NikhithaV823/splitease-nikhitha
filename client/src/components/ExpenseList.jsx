@@ -7,11 +7,13 @@ function ExpenseList({ expenses, onDeleteExpense }) {
             {expenses.length === 0 ? (
                 <p>No expenses added yet.</p>
             ) : (
-                <ul>
+                <ul className="expenses-list">
                     {expenses.map((expense) => (
                         <li key={expense._id}>
-                            {expense.description} - ₹{expense.amount}
-                            {" | Paid by: "}{expense.paidBy?.name}
+                            <span className="expense-details">
+                                {expense.description} - ₹{expense.amount}
+                                {" | Paid by: "}{expense.paidBy?.name}
+                            </span>
 
                             <button
                                 onClick={() => onDeleteExpense(expense._id)}

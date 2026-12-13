@@ -59,6 +59,13 @@ function GroupSetup({
                         }
                     }
                 }}
+
+                onBlur={() => {
+                    if (tripName.trim() !== "") {
+                        setTripName(tripName.trim().toUpperCase());
+                        setIsMemberStepActive(true);
+                    }
+                }}
             />
 
             <h3 className={isMemberStepActive ? "active-heading" : ""}>

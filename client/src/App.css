@@ -1,4 +1,8 @@
 
+/* ==============================
+   General Layout
+============================== */
+
 #root {
     width: 100%;
     min-height: 100vh;
@@ -8,8 +12,13 @@
     max-width: 900px;
     margin: 40px auto;
     padding: 20px;
-    color: #222
+    color: #222;
 }
+
+
+/* ==============================
+   Header
+============================== */
 
 .app-header {
     text-align: center;
@@ -17,14 +26,23 @@
 }
 
 .app-header h1 {
-    color: #820667;
-    font-size: 32px;
+    color: #e9b8ff;
+    font-size: 50px;
+    font-weight: 800;
     margin-bottom: 8px;
+    -webkit-text-stroke: 1px #820667;
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
 }
 
 .app-header p {
     color: #64748b;
+    font-size: larger;
 }
+
+
+/* ==============================
+   Sections and Headings
+============================== */
 
 .section {
     background: white;
@@ -42,11 +60,16 @@ h2 {
 }
 
 h3 {
-    margin: 15px 0 0px;
+    margin: 15px 0 0;
     color: #1e293b;
 }
 
- input,
+
+/* ==============================
+   Input Fields
+============================== */
+
+input,
 select {
     width: 80%;
     display: block;
@@ -70,6 +93,11 @@ select:focus {
     border-color: #a855f7;
 }
 
+
+/* ==============================
+   Buttons
+============================== */
+
 button {
     padding: 5px 5px;
     margin: 6px 4px 6px 0;
@@ -91,64 +119,30 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.members-list {
-    width:80%;
-    margin:10px auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px 30px;
-    list-style: none;
-   
-}
 
-
-.members-list li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 5px;
-    border: 1px solid #76539b;
-    border-radius: 8px;
-    font-style: oblique;
-    font-weight: bold;   
-}
-
-.members-list li button {
- border-radius: 2px;
- margin-left: auto;
- margin-right: 0px;
- padding:5px;
- 
-}
-/* li {
-    /* padding: 10px 0;
-    border-bottom: 1px solid #e2e8f0; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    list-style: none;
-    padding: 0px 0;
-   }
- */
+/* ==============================
+   Trip Name Highlight
+============================== */
 
 .trip-name-highlight {
-/* background: #6b21a8 !important; */
-background: #820667;
-color: white !important;
-font-weight: 700;
-border: 2px solid #c084fc !important;
-text-align: center;
+    background: #820667;
+    color: white !important;
+    font-weight: 700;
+    border: 2px solid #c084fc !important;
+    text-align: center;
 }
 
 .active-heading {
-/* color: #820667; */
-padding: 10px;
-border-radius: 8px;
-transition: 0.3s;
-background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+    background-color: white;
 }
+
+
+/* ==============================
+   Member Input
+============================== */
 
 .member-input-group {
     display: flex;
@@ -171,6 +165,80 @@ background-color: white;
     margin: 0;
 }
 
+
+/* ==============================
+   Members List
+============================== */
+
+.members-list {
+    width: 80%;
+    max-width: 100%;
+    margin: 10px auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+.members-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid #76539b;
+    border-radius: 8px;
+    font-style: oblique;
+    font-weight: bold;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.members-list li button {
+    flex-shrink: 0;
+    border-radius: 2px;
+    margin: 0;
+    padding: 5px;
+}
+
+
+/* ==============================
+   Expense List
+============================== */
+
+.expenses-list {
+    padding-left: 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.expenses-list li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.expense-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.expenses-list li button {
+    flex-shrink: 0;
+}
+
+
+/* ==============================
+   Member Balances
+============================== */
+
 .balance-owed {
     color: #16a34a;
     font-weight: 700;
@@ -187,33 +255,65 @@ background-color: white;
     font-style: italic;
 }
 
+.section .balance-member > h3 {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-all !important;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   General Text Wrapping
+============================== */
+
+.section p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   Mobile Responsive Layout
+============================== */
+
 @media (max-width: 600px) {
+
     .app-container {
-        margin: 15px auto;
-        padding: 12px;
+        width: 100%;
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 8px;
+        box-sizing: border-box;
     }
 
     .section {
         padding: 16px;
     }
-    
+
     .app-header h1 {
-        font-size: 26px;
+        font-size: 34px;
     }
 
     .members-list {
+        width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+    }
+
+    .members-list li {
+        width: 100%;
+        min-width: 0;
+        padding: 5px 4px;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
     }
 
     .members-list li button {
         font-size: 13px;
     }
-    .members-list li {
-    width: 100%;
-    padding: 5px 4px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    box-sizing: border-box;
-    }    
 }
