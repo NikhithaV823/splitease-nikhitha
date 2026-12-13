@@ -3,6 +3,12 @@
 
 SplitEasy is a MERN stack application that helps friends and group members manage shared expenses and calculate who owes whom.
 
+## Live Application
+
+- **Frontend:** https://splitease-nikhitha.vercel.app/
+- **Backend:** https://splitease-nikhitha.onrender.com
+- **GitHub Repository:** https://github.com/NikhithaV823/splitease-nikhitha
+
 ## Features
 
 - Create a group and add up to 6 members.
@@ -31,26 +37,27 @@ SplitEasy/
 │   ├── routes/
 │   ├── index.js
 │   └── .env.example
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Setup Instructions
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/NikhithaV823/splitease-nikhitha.git
 cd splitease-nikhitha
 ```
 
-### 2. Set up the backend
+### 2. Set Up the Backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the server folder using `.env.example` as a reference.
+Create a `.env` file inside the `server` folder using `.env.example` as a reference.
 
 Add your MongoDB connection string:
 
@@ -65,7 +72,9 @@ Start the backend:
 node index.js
 ```
 
-### 3. Set up the frontend
+The backend will run locally at `http://localhost:5000`.
+
+### 3. Set Up the Frontend
 
 Open another terminal:
 
@@ -76,6 +85,12 @@ npm run dev
 ```
 
 Open the local URL displayed by Vite in your browser.
+
+The frontend is configured to communicate with the deployed Render backend. To use a local backend instead, update the API base URL in `client/src/api/axios.js` to:
+
+```javascript
+baseURL: "http://localhost:5000/api"
+```
 
 ## API Endpoints
 
@@ -91,6 +106,6 @@ Open the local URL displayed by Vite in your browser.
 
 ## Author
 
-Nikhitha Vadla
+**Nikhitha Vadla**
 
 GitHub: https://github.com/NikhithaV823
