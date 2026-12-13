@@ -6,7 +6,7 @@ function ExpenseForm({ members, onAddExpense }) {
     const [amount, setAmount] = useState("");
     const [paidBy, setPaidBy] = useState("");
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         if (
@@ -19,13 +19,12 @@ function ExpenseForm({ members, onAddExpense }) {
         }
 
         const newExpense = {
-            id: Date.now(),
             description: description.trim(),
             amount: Number(amount),
             paidBy: paidBy
         };
 
-        onAddExpense(newExpense);
+        await onAddExpense(newExpense);
 
         setDescription("");
         setAmount("");
@@ -59,14 +58,22 @@ function ExpenseForm({ members, onAddExpense }) {
                 >
                     <option value="">Select who paid</option>
 
-                    {members.map((member, index) => (
-                        <option key={index} value={member}>
-                            {member}
+                    {members.map((member) => (
+                        <option key={member._id} value={member._id}>
+                            {member.name}
                         </option>
                     ))}
                 </select>
 
-                <button type="submit" disabled={members.length < 2|| description==""||amount==""||paidBy==""}>
+                <button
+                    type="submit"
+                    disabled={
+                        members.length < 2 ||
+                        description.trim() === "" ||
+                        amount === "" ||
+                        paidBy === ""
+                    }
+                >
                     Add Expense
                 </button>
             </form>

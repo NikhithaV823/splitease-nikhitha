@@ -9,12 +9,12 @@ function ExpenseList({ expenses, onDeleteExpense }) {
             ) : (
                 <ul>
                     {expenses.map((expense) => (
-                        <li key={expense.id}>
+                        <li key={expense._id}>
                             {expense.description} - ₹{expense.amount}
-                            {" | Paid by: "}{expense.paidBy}
+                            {" | Paid by: "}{expense.paidBy?.name}
 
                             <button
-                                onClick={() => onDeleteExpense(expense.id)}
+                                onClick={() => onDeleteExpense(expense._id)}
                             >
                                 Delete
                             </button>

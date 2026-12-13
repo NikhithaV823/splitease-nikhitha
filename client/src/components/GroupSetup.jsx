@@ -1,41 +1,46 @@
 
-// import { useState } from "react";
-import { useState, useRef, useEffect} from "react";
+import { useState, useRef, useEffect } from "react";
 
-function GroupSetup({ tripName, setTripName, members, setMembers ,  onRemoveMember}) 
-{
+function GroupSetup({
+    tripName,
+    setTripName,
+    members,
+    onAddMember,
+    onRemoveMember
+}) {
     const [memberName, setMemberName] = useState("");
     const memberInputRef = useRef(null);
     const [isMemberStepActive, setIsMemberStepActive] = useState(false);
-    
+
     useEffect(() => {
         if (isMemberStepActive) {
             memberInputRef.current.focus();
         }
-        }, [isMemberStepActive]);
+    }, [isMemberStepActive]);
 
-    function handleAddMember() {
-        if (memberName.trim() === "" || members.length >= 6) {
+    async function handleAddMember() {
+        const name = memberName.trim();
+
+        if (name === "" || members.length >= 6) {
             return;
         }
 
-        setMembers([...members, memberName.trim()]);
+        await onAddMember(name);
+
         setMemberName("");
         memberInputRef.current.focus();
     }
 
     function handleRemoveMember(indexToRemove) {
-    const memberToRemove = members[indexToRemove];
-
-    onRemoveMember(memberToRemove);
+        const memberToRemove = members[indexToRemove];
+        onRemoveMember(memberToRemove);
     }
-    
+
     return (
         <div>
             <h2>Create Your Trip Group</h2>
 
             <input
-                
                 type="text"
                 placeholder="Enter trip name"
                 value={tripName}
@@ -60,28 +65,27 @@ function GroupSetup({ tripName, setTripName, members, setMembers ,  onRemoveMemb
                 Add Members
             </h3>
 
-            <div class="member-input-group">
-
+            <div className="member-input-group">
                 <input
                     ref={memberInputRef}
                     type="text"
                     placeholder="Enter member name"
                     value={memberName}
                     onChange={(event) => setMemberName(event.target.value)}
-                    onKeyDown={(event) => {if (event.key === "Enter") {
+                    onKeyDown={(event) => {
+                        if (event.key === "Enter") {
                             event.preventDefault();
                             handleAddMember();
-                    }
+                        }
                     }}
                 />
 
                 <button
                     onClick={handleAddMember}
-                    disabled={members.length >= 6|| memberName==""}
+                    disabled={members.length >= 6 || memberName.trim() === ""}
                 >
-                   +Add
+                    +Add
                 </button>
-
             </div>
 
             <p>Members: {members.length}/6</p>
@@ -90,8 +94,8 @@ function GroupSetup({ tripName, setTripName, members, setMembers ,  onRemoveMemb
 
             <ul className="members-list">
                 {members.map((member, index) => (
-                    <li key={index}>
-                        {member}
+                    <li key={member._id}>
+                        {member.name}
                         <button onClick={() => handleRemoveMember(index)}>
                             -
                         </button>
