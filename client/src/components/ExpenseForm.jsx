@@ -5,30 +5,48 @@ function ExpenseForm({ members, onAddExpense }) {
     const [description, setDescription] = useState("");
     const [amount, setAmount] = useState("");
     const [paidBy, setPaidBy] = useState("");
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
     async function handleSubmit(event) {
         event.preventDefault();
+        setError("");
 
-        if (
-            description.trim() === "" ||
-            Number(amount) <= 0 ||
-            paidBy === ""
-        ) {
-            alert("Please enter valid expense details.");
+        const cleanedDescription = description.trim();
+        const numericAmount = Number(amount);
+
+        if (!cleanedDescription) {
+            setError("Please enter an expense description.");
             return;
         }
 
-        const newExpense = {
-            description: description.trim(),
-            amount: Number(amount),
-            paidBy: paidBy
-        };
+        if (!amount || !Number.isFinite(numericAmount) || numericAmount <= 0) {
+            setError("Please enter a valid amount greater than zero.");
+            return;
+        }
 
-        await onAddExpense(newExpense);
+        if (!members.includes(paidBy)) {
+            setError("Please select a valid group member.");
+            return;
+        }
 
-        setDescription("");
-        setAmount("");
-        setPaidBy("");
+        try {
+            setSubmitting(true);
+
+            await onAddExpense({
+                description: cleanedDescription,
+                amount: numericAmount,
+                paidBy
+            });
+
+            setDescription("");
+            setAmount("");
+            setPaidBy("");
+        } catch (error) {
+            setError(error.response?.data?.message || "Unable to add expense. Please try again.");
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -47,7 +65,7 @@ function ExpenseForm({ members, onAddExpense }) {
                     type="number"
                     min="0.01"
                     step="0.01"
-                    placeholder="Amount"
+                    placeholder="Amount (₹)"
                     value={amount}
                     onChange={(event) => setAmount(event.target.value)}
                 />
@@ -59,22 +77,19 @@ function ExpenseForm({ members, onAddExpense }) {
                     <option value="">Select who paid</option>
 
                     {members.map((member) => (
-                        <option key={member._id} value={member._id}>
-                            {member.name}
+                        <option key={member} value={member}>
+                            {member}
                         </option>
                     ))}
                 </select>
 
+                {error && <p className="auth-error">{error}</p>}
+
                 <button
                     type="submit"
-                    disabled={
-                        members.length < 2 ||
-                        description.trim() === "" ||
-                        amount === "" ||
-                        paidBy === ""
-                    }
+                    disabled={submitting || members.length < 2}
                 >
-                    Add Expense
+                    {submitting ? "Adding..." : "Add Expense"}
                 </button>
             </form>
         </div>

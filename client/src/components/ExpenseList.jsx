@@ -1,5 +1,5 @@
 
-function ExpenseList({ expenses, onDeleteExpense }) {
+function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
     return (
         <div>
             <h2>Expense List</h2>
@@ -10,16 +10,40 @@ function ExpenseList({ expenses, onDeleteExpense }) {
                 <ul className="expenses-list">
                     {expenses.map((expense) => (
                         <li key={expense._id}>
-                            <span className="expense-details">
-                                {expense.description} - ₹{expense.amount}
-                                {" | Paid by: "}{expense.paidBy?.name}
-                            </span>
+                            <div className="expense-details">
+                                <strong>{expense.description}</strong>
+                                {" - ₹"}
+                                {Number(expense.amount).toFixed(2)}
+                                {" | Paid by: "}
+                                {expense.paidBy}
 
-                            <button
-                                onClick={() => onDeleteExpense(expense._id)}
-                            >
-                                Delete
-                            </button>
+                                <p className="expense-date">
+                                    {new Date(expense.date).toLocaleDateString(
+                                        "en-IN",
+                                        {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        }
+                                    )}
+                                </p>
+                            </div>
+
+                            <div className="expense-actions">
+                                <button
+                                    type="button"
+                                    onClick={() => onEditExpense(expense)}
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => onDeleteExpense(expense._id)}
+                                >
+                                    Delete
+                                </button>
+                            </div>
                         </li>
                     ))}
                 </ul>

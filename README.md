@@ -1,7 +1,6 @@
-# splitease-nikhitha
-# SplitEasy – Expense Splitter
+# SplitEasy – Group Expense Splitter
 
-SplitEasy is a MERN stack application that helps friends and group members manage shared expenses and calculate who owes whom.
+SplitEasy is a MERN stack web application that helps friends and group members manage shared expenses, track payments, and calculate individual balances. Users can create an account, create private groups, add members, and manage expenses within their groups.
 
 ## Live Application
 
@@ -11,37 +10,100 @@ SplitEasy is a MERN stack application that helps friends and group members manag
 
 ## Features
 
-- Create a group and add up to 6 members.
-- Add and delete expenses.
-- Track who paid for each expense.
-- Calculate total spending and equal shares.
-- View individual member balances.
-- Store people and expenses in MongoDB Atlas.
-- REST API integration using Express and Axios.
+### 1. User Authentication
+- User registration and login using email and password.
+- Secure password hashing using bcryptjs.
+- JWT-based authentication with token expiration.
+- Protected API routes.
+- Automatic session validation.
+- Users can access only their own groups and expenses.
+
+### 2. Group Management
+- Create groups with 2–6 members.
+- View and manage created groups.
+- Rename existing groups.
+- Add members to existing groups.
+- Delete groups along with their associated expenses.
+
+### 3. Expense Management
+- Add expenses with a description, amount, and payer.
+- Edit existing expenses.
+- Delete expenses.
+- Validate expense details and ensure the payer belongs to the group.
+- Automatically record expense dates.
+- Display expenses in newest-first order.
+- Persist expense data in MongoDB Atlas.
+
+### 4. Balance Calculation
+- Calculate total group spending.
+- Calculate equal shares among group members.
+- Track individual contributions.
+- Display who owes money and who is owed money.
+- Show individual member balances.
+
+### 5. User Interface
+- Responsive design for desktop and mobile devices.
+- Separate login and registration screens.
+- Group dashboard and individual group expense pages.
+- Loading indicators and user-friendly error messages.
+- Password visibility toggle.
 
 ## Technologies Used
 
-- **Frontend:** React, Vite, HTML, CSS, JavaScript
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas, Mongoose
-- **API Communication:** Axios
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| API Communication | Axios |
+| Version Control | Git, GitHub |
+| Deployment | Vercel, Render |
 
 ## Project Structure
 
 ```text
 SplitEasy/
 ├── client/
-│   └── React frontend
+│   └── src/
+│       ├── api/
+│       │   └── axios.js
+│       ├── components/
+│       │   ├── AuthPage.jsx
+│       │   ├── GroupsPage.jsx
+│       │   ├── GroupExpensesPage.jsx
+│       │   ├── ExpenseForm.jsx
+│       │   ├── ExpenseList.jsx
+│       │   └── BalanceView.jsx
+│       ├── App.jsx
+│       └── App.css
+│
 ├── server/
+│   ├── middleware/
+│   │   └── authMiddleware.js
 │   ├── models/
+│   │   ├── User.js
+│   │   ├── Group.js
+│   │   └── Expense.js
 │   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── groupRoutes.js
+│   │   └── groupExpenseRoutes.js
+│   ├── .env.example
 │   ├── index.js
-│   └── .env.example
+│   └── package.json
+│
 ├── README.md
 └── .gitignore
 ```
 
-## Setup Instructions
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
 
 ### 1. Clone the Repository
 
@@ -50,59 +112,115 @@ git clone https://github.com/NikhithaV823/splitease-nikhitha.git
 cd splitease-nikhitha
 ```
 
-### 2. Set Up the Backend
+### 2. Backend Setup
+
+Navigate to the server directory:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder using `.env.example` as a reference.
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
 
-Add your MongoDB connection string:
+Configure the following environment variables:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
+JWT_SECRET=your_secure_jwt_secret
 ```
 
-Start the backend:
+Use your own MongoDB connection string and a strong, private JWT secret. Never commit your actual `.env` file.
+
+Start the backend development server:
 
 ```bash
-node index.js
+npm run dev
 ```
 
-The backend will run locally at `http://localhost:5000`.
+The backend will run at:
 
-### 3. Set Up the Frontend
+`http://localhost:5000`
 
-Open another terminal:
+For production-style startup, use:
+
+```bash
+npm start
+```
+
+### 3. Frontend Setup
+
+Open another terminal from the project root:
 
 ```bash
 cd client
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
 Open the local URL displayed by Vite in your browser.
 
-The frontend is configured to communicate with the deployed Render backend. To use a local backend instead, update the API base URL in `client/src/api/axios.js` to:
+**API Configuration:** Configure the frontend API base URL to point to your backend. For local development, use:
 
-```javascript
-baseURL: "http://localhost:5000/api"
-```
+`http://localhost:5000/api`
+
+For deployment, use:
+
+`https://splitease-nikhitha.onrender.com/api`
+
+If your Axios configuration uses an environment variable, set `VITE_API_URL` to the appropriate API base URL.
 
 ## API Endpoints
 
+All group and group-expense endpoints require a valid JWT token.
+
+### Authentication
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/people` | Get all members |
-| POST | `/api/people` | Add a member |
-| DELETE | `/api/people/:id` | Delete a member |
-| GET | `/api/expenses` | Get all expenses |
-| POST | `/api/expenses` | Add an expense |
-| PUT | `/api/expenses/:id` | Update an expense |
-| DELETE | `/api/expenses/:id` | Delete an expense |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Log in an existing user |
+| GET | `/api/auth/me` | Get authenticated user details |
+
+### Groups
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/groups` | Get the user's groups |
+| POST | `/api/groups` | Create a new group |
+| PUT | `/api/groups/:id` | Rename a group |
+| POST | `/api/groups/:id/members` | Add a group member |
+| DELETE | `/api/groups/:id` | Delete a group and its expenses |
+
+### Group Expenses
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/groups/:id/expenses` | Get group expenses |
+| POST | `/api/groups/:id/expenses` | Add an expense |
+| PUT | `/api/groups/:id/expenses/:expenseId` | Update an expense |
+| DELETE | `/api/groups/:id/expenses/:expenseId` | Delete an expense |
+
+## Security
+
+- Passwords are hashed using bcryptjs before being stored.
+- JWT tokens are used for authentication.
+- Protected routes verify the user's authentication token.
+- Group and expense operations are restricted to the authenticated group owner.
+- Environment variables are excluded from version control.
+- Users cannot access another user's groups or expenses.
+
+## Deployment
+
+- **Frontend:** Deployed using Vercel.
+- **Backend:** Deployed using Render.
+- **Database:** Hosted on MongoDB Atlas.
 
 ## Author
 

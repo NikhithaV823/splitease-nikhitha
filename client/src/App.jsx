@@ -1,158 +1,162 @@
-
 import { useState, useEffect } from "react";
 import API from "./api/axios";
 
-import GroupSetup from "./components/GroupSetup";
-import ExpenseForm from "./components/ExpenseForm";
-import ExpenseList from "./components/ExpenseList";
-import ExpenseSummary from "./components/ExpenseSummary";
-import BalanceView from "./components/BalanceView";
+import AuthPage from "./components/AuthPage";
+import GroupsPage from "./components/GroupsPage";
 import "./App.css";
+import GroupExpensesPage from "./components/GroupExpensesPage";
 
 function App() {
-    const [tripName, setTripName] = useState("");
-    const [members, setMembers] = useState([]);
-    const [expenses, setExpenses] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [user, setUser] = useState(null);
+    const [selectedGroup, setSelectedGroup] = useState(null);
+    const [restoringGroup, setRestoringGroup] = useState(false);
+    const [checkingSession, setCheckingSession] = useState(true);
+    const [authLoading, setAuthLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // Fetch people and expenses when the app starts
+    // Check whether the user already has a valid login session
     useEffect(() => {
-        async function fetchData() {
-            try {
-                const [peopleResponse, expensesResponse] =
-                    await Promise.all([
-                        API.get("/people"),
-                        API.get("/expenses")
-                    ]);
+        async function checkSession() {
+            const token = localStorage.getItem("token");
 
-                setMembers(peopleResponse.data);
-                setExpenses(expensesResponse.data);
-                setError("");
+            if (!token) {
+                sessionStorage.removeItem("selectedGroupId");
+                setCheckingSession(false);
+                return;
+            }
+
+         try {
+                const response = await API.get("/auth/me");
+                setUser(response.data.user);
+
+                const savedGroupId = sessionStorage.getItem("selectedGroupId");
+
+                if (savedGroupId) {
+                    setRestoringGroup(true);
+
+                    const groupsResponse = await API.get("/groups");
+
+                    const savedGroup = groupsResponse.data.find(
+                        (group) => group._id === savedGroupId
+                    );
+
+                    if (savedGroup) {
+                        setSelectedGroup(savedGroup);
+                    } else {
+                        sessionStorage.removeItem("selectedGroupId");
+                    }
+                }
             } catch (error) {
-                setError("Unable to connect to the server. Please try again.");
+                localStorage.removeItem("token");
+                sessionStorage.removeItem("selectedGroupId");
+                setUser(null);
             } finally {
-                setLoading(false);
+                setRestoringGroup(false);
+                setCheckingSession(false);
             }
         }
 
-        fetchData();
+        checkSession();
     }, []);
 
-    // Add a person
-    async function handleAddMember(name) {
-        try {
-            const response = await API.post("/people", { name });
-            setMembers([...members, response.data]);
+    useEffect(() => {
+        function handleUnauthorized() {
+            setUser(null);
+            setSelectedGroup(null);
             setError("");
+        }
+
+        window.addEventListener("auth:unauthorized", handleUnauthorized);
+
+        return () => {
+            window.removeEventListener("auth:unauthorized", handleUnauthorized);
+        };
+    }, []);
+
+    // Handle both login and registration
+    async function handleAuthentication(endpoint, userData) {
+        setAuthLoading(true);
+        setError("");
+
+        try {
+            const response = await API.post(endpoint, userData);
+
+            localStorage.setItem("token", response.data.token);
+            sessionStorage.removeItem("selectedGroupId");
+            setUser(response.data.user);
+            setSelectedGroup(null);
         } catch (error) {
-            setError(error.response?.data?.message || "Unable to add member.");
+            setError(
+                error.response?.data?.message ||
+                "Unable to complete your request. Please try again."
+            );
+        } finally {
+            setAuthLoading(false);
         }
     }
 
-    // Remove a person
-    async function handleRemoveMember(memberToRemove) {
-        const hasPaidExpenses = expenses.some(
-            (expense) => expense.paidBy?._id === memberToRemove._id
+    function handleLogin(userData) {
+        return handleAuthentication("/auth/login", userData);
+    }
+
+    function handleRegister(userData) {
+        return handleAuthentication("/auth/register", userData);
+    }
+
+    // Log out the current user
+    function handleLogout() {
+        localStorage.removeItem("token");
+        sessionStorage.removeItem("selectedGroupId");
+        setUser(null);
+        setSelectedGroup(null);
+        setError("");
+    }
+
+    if (checkingSession) {
+        return (
+            <div className="app-container">
+                <p>Checking your session...</p>
+            </div>
         );
-
-        if (hasPaidExpenses) {
-            alert(
-                `${memberToRemove.name} has already paid for expenses and cannot be removed.`
-            );
-            return;
-        }
-
-        try {
-            await API.delete(`/people/${memberToRemove._id}`);
-
-            setMembers(
-                members.filter(
-                    (member) => member._id !== memberToRemove._id
-                )
-            );
-            setError("");
-        } catch (error) {
-            setError(error.response?.data?.message || "Unable to remove member.");
-        }
     }
 
-    // Add an expense
-    async function handleAddExpense(newExpense) {
-        try {
-            const response = await API.post("/expenses", newExpense);
-            setExpenses([...expenses, response.data]);
-            setError("");
-        } catch (error) {
-            setError(error.response?.data?.message || "Unable to add expense.");
-        }
+    if (!user) {
+        return (
+            <AuthPage
+                onLogin={handleLogin}
+                onRegister={handleRegister}
+                loading={authLoading}
+                error={error}
+            />
+        );
     }
 
-    // Delete an expense
-    async function handleDeleteExpense(id) {
-        try {
-            await API.delete(`/expenses/${id}`);
-
-            setExpenses(
-                expenses.filter((expense) => expense._id !== id)
-            );
-            setError("");
-        } catch (error) {
-            setError(error.response?.data?.message || "Unable to delete expense.");
-        }
-    }
-
-    if (loading) {
-        return <p>Loading SplitEasy...</p>;
+    // Show selected group's page when a group is selected
+  if (selectedGroup) {
+        return (
+        <GroupExpensesPage
+            group={selectedGroup}
+            onBack={() => {
+                sessionStorage.removeItem("selectedGroupId");
+                setSelectedGroup(null);
+            }}
+            onUpdateGroup={(updatedGroup) => {
+                setSelectedGroup(updatedGroup);
+            }}
+            onLogout={handleLogout}
+        />
+        );
     }
 
     return (
-        <div className="app-container">
-            <header className="app-header">
-                <h1>SplitEasy</h1>
-                <p>Share expenses. Settle easily.</p>
-            </header>
-
-            {error && <p className="error-message">{error}</p>}
-
-            <div className="section">
-                <GroupSetup
-                    tripName={tripName}
-                    setTripName={setTripName}
-                    members={members}
-                    onAddMember={handleAddMember}
-                    onRemoveMember={handleRemoveMember}
-                />
-            </div>
-
-            <div className="section">
-                <ExpenseForm
-                    members={members}
-                    onAddExpense={handleAddExpense}
-                />
-            </div>
-
-            <div className="section">
-                <ExpenseList
-                    expenses={expenses}
-                    onDeleteExpense={handleDeleteExpense}
-                />
-            </div>
-
-            <div className="section">
-                <ExpenseSummary
-                    expenses={expenses}
-                    members={members}
-                />
-            </div>
-
-            <div className="section">
-                <BalanceView
-                    members={members}
-                    expenses={expenses}
-                />
-            </div>
-        </div>
+        <GroupsPage
+            user={user}
+            onLogout={handleLogout}
+            onOpenGroup={(group) => {
+            sessionStorage.setItem("selectedGroupId", group._id);
+            setSelectedGroup(group);
+            }}
+        />
     );
 }
 

@@ -1,7 +1,7 @@
 
-/* ==============================
-   General Layout
-============================== */
+/* =========================================
+   1. GENERAL LAYOUT
+========================================= */
 
 #root {
     width: 100%;
@@ -15,10 +15,9 @@
     color: #222;
 }
 
-
-/* ==============================
-   Header
-============================== */
+/* =========================================
+   2. ORIGINAL APPLICATION HEADER
+========================================= */
 
 .app-header {
     text-align: center;
@@ -39,10 +38,9 @@
     font-size: larger;
 }
 
-
-/* ==============================
-   Sections and Headings
-============================== */
+/* =========================================
+   3. SECTIONS AND HEADINGS
+========================================= */
 
 .section {
     background: white;
@@ -64,10 +62,9 @@ h3 {
     color: #1e293b;
 }
 
-
-/* ==============================
-   Input Fields
-============================== */
+/* =========================================
+   4. INPUT FIELDS
+========================================= */
 
 input,
 select {
@@ -93,10 +90,9 @@ select:focus {
     border-color: #a855f7;
 }
 
-
-/* ==============================
-   Buttons
-============================== */
+/* =========================================
+   5. BUTTONS
+========================================= */
 
 button {
     padding: 5px 5px;
@@ -119,10 +115,9 @@ button:disabled {
     cursor: not-allowed;
 }
 
-
-/* ==============================
-   Trip Name Highlight
-============================== */
+/* =========================================
+   6. TRIP NAME AND ACTIVE HEADING
+========================================= */
 
 .trip-name-highlight {
     background: #820667;
@@ -139,10 +134,9 @@ button:disabled {
     background-color: white;
 }
 
-
-/* ==============================
-   Member Input
-============================== */
+/* =========================================
+   7. MEMBER INPUT
+========================================= */
 
 .member-input-group {
     display: flex;
@@ -165,10 +159,9 @@ button:disabled {
     margin: 0;
 }
 
-
-/* ==============================
-   Members List
-============================== */
+/* =========================================
+   8. MEMBERS LIST
+========================================= */
 
 .members-list {
     width: 80%;
@@ -204,10 +197,9 @@ button:disabled {
     padding: 5px;
 }
 
-
-/* ==============================
-   Expense List
-============================== */
+/* =========================================
+   9. EXPENSE LIST
+========================================= */
 
 .expenses-list {
     padding-left: 20px;
@@ -234,10 +226,9 @@ button:disabled {
     flex-shrink: 0;
 }
 
-
-/* ==============================
-   Member Balances
-============================== */
+/* =========================================
+   10. MEMBER BALANCES
+========================================= */
 
 .balance-owed {
     color: #16a34a;
@@ -265,10 +256,9 @@ button:disabled {
     box-sizing: border-box;
 }
 
-
-/* ==============================
-   General Text Wrapping
-============================== */
+/* =========================================
+   11. GENERAL TEXT WRAPPING
+========================================= */
 
 .section p {
     max-width: 100%;
@@ -276,12 +266,381 @@ button:disabled {
     box-sizing: border-box;
 }
 
+/* =========================================
+   12. AUTHENTICATION PAGE
+========================================= */
 
-/* ==============================
-   Mobile Responsive Layout
-============================== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    background:
+        radial-gradient(circle at top left, #45205f 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #351448 0%, transparent 40%),
+        #1a102b;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 34px;
+    background: #ffffff;
+    border: 1px solid #eadcf5;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    color: #1e293b;
+    text-align: left;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #820667, #a855f7);
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.auth-brand h1 {
+    color: #820667;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.auth-brand p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.auth-heading {
+    margin-bottom: 24px;
+}
+
+.auth-heading h2 {
+    color: #1e293b;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.auth-heading p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-field input {
+    width: 100%;
+    margin: 0;
+    padding: 12px 13px;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #d8cce5;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.auth-field input::placeholder {
+    color: #94a3b8;
+}
+
+.auth-field input:focus {
+    outline: 2px solid #c084fc;
+    border-color: #a855f7;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 13px;
+    margin: 5px 0 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #820667, #a855f7);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.auth-submit:hover {
+    background: #6d0557;
+    color: white;
+    font-size: 15px;
+    transform: translateY(-1px);
+}
+
+.auth-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.auth-switch button {
+    margin: 0;
+    padding: 3px 5px;
+    background: transparent;
+    color: #820667;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-switch button:hover {
+    background: transparent;
+    color: #a855f7;
+    font-size: 13px;
+}
+
+.auth-error {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 1px solid #e2e8f0;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Password visibility */
+
+.auth-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-password-wrapper input {
+    width: 100%;
+    padding-right: 46px;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth-password-toggle:hover {
+    background: #f1e8f8;
+    color: #820667;
+    font-size: 15px;
+    transform: translateY(-50%);
+}
+
+.auth-password-toggle:focus-visible {
+    outline: 2px solid #a855f7;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   13. GROUPS DASHBOARD
+========================================= */
+
+.groups-page {
+    min-height: 100vh;
+    padding: 35px 7%;
+    background: #f8f7fc;
+    color: #252238;
+}
+
+/* Three-part header */
+
+.groups-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(35, 20, 60, 0.06);
+}
+
+.groups-welcome {
+    justify-self: start;
+    color: #40394e;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.groups-brand {
+    text-align: center;
+}
+
+.groups-brand h1 {
+    color: #820667;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.groups-brand p {
+    color: #777184;
+    font-size: 13px;
+}
+
+.groups-actions {
+    justify-self: end;
+}
+
+.groups-actions button {
+    background: #820667;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.groups-actions button:hover {
+    background: #650451;
+    color: white;
+    font-size: 14px;
+}
+
+/* Groups content */
+
+.groups-content {
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.groups-title {
+    margin-bottom: 28px;
+}
+
+.groups-title h2 {
+    color: #29213a;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.groups-title p {
+    color: #777184;
+    font-size: 15px;
+}
+
+.groups-empty {
+    background: #ffffff;
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid #eee9f4;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(35, 20, 60, 0.04);
+}
+
+.groups-empty h3 {
+    color: #352b46;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.groups-empty p {
+    color: #777184;
+    font-size: 14px;
+}
+
+.groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.group-card {
+    background: #ffffff;
+    padding: 25px;
+    border: 1px solid #eee9f4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 20, 60, 0.05);
+}
+
+.group-card h3 {
+    color: #352b46;
+    margin-bottom: 10px;
+}
+
+.group-card p {
+    color: #777184;
+    margin-bottom: 18px;
+}
+
+.group-card button {
+    background: #820667;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.group-card button:hover {
+    background: #650451;
+    color: white;
+    font-size: 14px;
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 600px) {
+
+    /* Original application */
 
     .app-container {
         width: 100%;
@@ -316,4 +675,758 @@ button:disabled {
     .members-list li button {
         font-size: 13px;
     }
+
+    /* Groups dashboard */
+
+    .groups-page {
+        padding: 18px 14px;
+    }
+
+    .groups-header {
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .groups-brand {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .groups-welcome {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 13px;
+    }
+
+    .groups-actions {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .groups-actions button {
+        padding: 9px 14px;
+    }
+
+    .groups-content {
+        margin: 35px auto;
+    }
+
+    .groups-title h2 {
+        font-size: 25px;
+    }
+}
+
+/* Authentication small screens */
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 20px 14px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+        border-radius: 16px;
+    }
+
+    .auth-brand h1 {
+        font-size: 27px;
+    }
+
+    .auth-heading h2 {
+        font-size: 21px;
+    }
+}
+
+/* Create Group Form */
+
+.create-group-card {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 30px;
+    border: 1px solid #eee9f4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 20, 60, 0.05);
+}
+
+.create-group-card h3 {
+    color: #352b46;
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.create-group-card > p {
+    color: #777184;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.create-group-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.create-group-card label {
+    color: #40394e;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.create-group-card input {
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    background: #f8fafc;
+    color: #252238;
+    border: 1px solid #d8cce5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.create-group-card input::placeholder {
+    color: #94a3b8;
+}
+
+.create-group-card input:focus {
+    outline: 2px solid #c084fc;
+    border-color: #a855f7;
+}
+
+.create-member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.create-member-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.add-member-button,
+.remove-member-button {
+    width: fit-content;
+    padding: 9px 14px;
+    margin: 4px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-member-button {
+    background: #f3e8ff;
+    color: #820667;
+}
+
+.add-member-button:hover {
+    background: #ead5ff;
+    color: #820667;
+    font-size: 13px;
+}
+
+.remove-member-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.remove-member-button:hover {
+    background: #fecaca;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.create-group-button {
+    width: fit-content;
+    padding: 11px 22px;
+    margin: 12px 0 0;
+    background: #820667;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.create-group-button:hover {
+    background: #650451;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.create-success {
+    color: #15803d;
+    background: #f0fdf4;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .create-group-card {
+        padding: 20px 16px;
+    }
+
+    .create-member-row {
+        gap: 6px;
+    }
+
+    .remove-member-button {
+        padding: 8px;
+    }
+
+    .create-group-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   15. GROUP EXPENSES PAGE
+========================================= */
+
+.group-expenses-page {
+    min-height: 100vh;
+    padding: 35px 7%;
+    background: #f8f7fc;
+    color: #252238;
+}
+
+/* Group heading */
+
+.group-expenses-header h1 {
+    color: #820667;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.group-expenses-header p {
+    color: #777184;
+    font-size: 14px;
+}
+
+/* Group members */
+
+.group-members-section,
+.group-expense-form-card,
+.group-expense-list-card,
+.group-balance-section,
+.edit-expense-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid #eee9f4;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(35, 20, 60, 0.05);
+}
+
+.group-expenses-page h2 {
+    color: #820667;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.group-members-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.group-member {
+    padding: 9px 16px;
+    background: #f3e8ff;
+    color: #650451;
+    border: 1px solid #e4ccfa;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Expense form and list layout */
+
+.group-expense-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.group-expense-form-card,
+.group-expense-list-card {
+    min-width: 0;
+}
+
+/* Scoped form styling */
+
+.group-expenses-page input,
+.group-expenses-page select {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px 14px;
+    background: #f8fafc;
+    color: #252238;
+    border: 1px solid #d8cce5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.group-expenses-page input::placeholder {
+    color: #94a3b8;
+}
+
+.group-expenses-page input:focus,
+.group-expenses-page select:focus {
+    outline: 2px solid #c084fc;
+    border-color: #a855f7;
+}
+
+/* Expense buttons */
+
+.group-expenses-page button {
+    font-family: inherit;
+    transition: background 0.2s ease;
+}
+
+.group-expenses-page button:focus-visible {
+    outline: 2px solid #a855f7;
+    outline-offset: 3px;
+}
+
+/* Expense list */
+
+.group-expenses-page .expenses-list {
+    padding-left: 0;
+    list-style: none;
+}
+
+.group-expenses-page .expenses-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee9f4;
+}
+
+.group-expenses-page .expense-details {
+    color: #40394e;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.expense-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+.expense-actions button {
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.expense-actions button:hover {
+    font-size: 13px;
+}
+
+.expense-actions button:first-child {
+    background: #f3e8ff;
+    color: #820667;
+}
+
+.expense-actions button:last-child {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Member balances */
+
+.group-balance-section .balance-member {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #faf9fd;
+    border: 1px solid #eee9f4;
+    border-radius: 10px;
+}
+
+.group-balance-section .balance-member h3 {
+    color: #352b46;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.group-balance-section .balance-member p {
+    color: #777184;
+    margin: 6px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Edit expense */
+
+.edit-expense-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-expense-card button {
+    width: fit-content;
+    padding: 10px 18px;
+    margin: 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.edit-expense-card button:hover {
+    font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 750px) {
+    .group-expenses-page {
+        padding: 18px 14px;
+    }
+
+    .group-expenses-header h1 {
+        font-size: 24px;
+    }
+
+    .group-expense-content {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .group-members-section,
+    .group-expense-form-card,
+    .group-expense-list-card,
+    .group-balance-section,
+    .edit-expense-card {
+        padding: 20px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .group-expenses-header {
+        align-items: center;
+    }
+
+    .group-expenses-header button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .group-expenses-page h2 {
+        font-size: 20px;
+    }
+
+    .group-expenses-page .expenses-list li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-actions {
+        width: 100%;
+    }
+
+    .expense-actions button {
+        flex: 1;
+    }
+}
+
+/* Expense action buttons */
+
+.edit-expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.edit-expense-actions button {
+    flex: 0 0 auto;
+    width: 150px;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .edit-expense-actions button {
+        flex: 1;
+        width: auto;
+    }
+}
+
+/* Group card actions */
+
+.group-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.group-card-actions button {
+    flex: 1;
+}
+
+.delete-group-button {
+    background: #dc3545;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.delete-group-button:hover:not(:disabled) {
+    background: #b02a37;
+}
+
+.delete-group-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Group management */
+
+.group-management-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.group-management-section h2 {
+    margin-bottom: 15px;
+}
+
+.group-management-actions,
+.group-management-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.group-management-actions button,
+.group-management-form-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.group-management-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.group-management-form h3 {
+    margin-bottom: 15px;
+}
+
+.group-management-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.group-management-form button:disabled,
+.group-management-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .group-management-actions {
+        flex-direction: column;
+    }
+
+    .group-management-actions button {
+        width: 100%;
+    }
+
+    .group-management-form-actions button {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   16. SPLITEASY GROUP PAGE HEADER
+========================================= */
+
+.group-expenses-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "back brand logout";
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: calc(100% - 64px);
+    margin: 20px auto;
+    box-sizing: border-box;
+}
+
+/* Back Button */
+
+.group-expenses-header > button:first-child {
+    grid-area: back;
+    justify-self: start;
+    width: auto;
+    white-space: nowrap;
+}
+
+/* SplitEasy Branding */
+
+.group-expenses-header .group-page-brand {
+    grid-area: brand;
+    justify-self: center;
+    text-align: center;
+    white-space: nowrap;
+    position: static;
+    transform: none;
+    width: auto;
+    margin: 0;
+    
+}
+
+.group-page-brand h1 {
+    color: #820667;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.group-page-brand p {
+    color: #666;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+/* Logout Button */
+
+.group-expenses-header .logout-button {
+    grid-area: logout;
+    justify-self: end;
+    width: auto;
+    background: #820667;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.group-expenses-header .logout-button:hover {
+    background: #650451;
+}
+
+/* Group Title */
+
+.group-page-title {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.group-page-title h2 {
+    color: #820667;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.group-page-title p {
+    color: #666;
+    margin: 0;
+}
+
+/* Mobile header */
+
+@media (max-width: 600px) {
+
+    .group-expenses-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "brand brand"
+            "back logout";
+        gap: 15px 10px;
+        padding: 15px 12px;
+        width: calc(100% - 24px);
+    }
+
+    .group-expenses-header .group-page-brand {
+        grid-area: brand;
+        justify-self: center;
+        width: auto;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .group-page-brand h1 {
+        font-size: 25px;
+    }
+
+    .group-page-brand p {
+        font-size: 11px;
+    }
+
+    .group-expenses-header > button:first-child {
+        grid-area: back;
+        justify-self: start;
+        width: auto;
+        padding: 9px 12px;
+    }
+
+    .group-expenses-header .logout-button {
+        grid-area: logout;
+        justify-self: end;
+        padding: 9px 12px;
+    }
+
+    .group-page-title h2 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   17. MEMBER BALANCE STATUS COLORS
+========================================= */
+
+.group-balance-section .balance-member p.balance-owed {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.group-balance-section .balance-member p.balance-due {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.group-balance-section .balance-member p.balance-settled {
+    color: #475569;
+    background: #f1f5f9;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-style: normal;
 }
